@@ -17,3 +17,15 @@ jobs:
         with:
           node-version: 24
       - run: npm test
+
+  # Loads action.yml the way GitHub does (a test run cannot catch metadata errors such as an
+  # expression in a description): finish with no deployment only prints a notice.
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          mode: finish
+          status: ${{ job.status }}
+          deployment: ""

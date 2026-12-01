@@ -19,7 +19,7 @@ inputs:
     required: false
     default: https://foxana.foxfactory.pl
   status:
-    description: "finish only: the result, success | failure | cancelled (succeeded and failed also work). Use ${{ job.status }}."
+    description: "finish only: the result, success | failure | cancelled (succeeded and failed also work). Pass the job status expression (job.status) here."
     required: false
     default: ""
   deployment:
