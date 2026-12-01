@@ -1,0 +1,72 @@
+name: Foxana deployment
+description: Tell Foxana (uptime monitoring) when a deployment starts and how it ended, so it can hold down alerts while you deploy and email you when a deploy fails.
+author: Foxfactory
+branding:
+  icon: upload-cloud
+  color: orange
+
+inputs:
+  mode:
+    description: "start (before your deploy steps) or finish (last step, with if: always())."
+    required: false
+    default: start
+  token:
+    description: "The service's deployment token (store it as a secret). start only. Empty skips with a warning."
+    required: false
+    default: ""
+  url:
+    description: Address of your Foxana.
+    required: false
+    default: https://foxana.foxfactory.pl
+  status:
+    description: "finish only: the result, success | failure | cancelled (succeeded and failed also work). Use ${{ job.status }}."
+    required: false
+    default: ""
+  deployment:
+    description: "finish only: the finish-url output of the start step. Empty skips with a notice."
+    required: false
+    default: ""
+  ref:
+    description: Branch or tag. Defaults to the ref name of the run.
+    required: false
+    default: ""
+  commit:
+    description: Commit SHA. Defaults to the commit of the run.
+    required: false
+    default: ""
+  actor:
+    description: Who started it. Defaults to the actor of the run.
+    required: false
+    default: ""
+  url-of-run:
+    description: Link to the CI run. Defaults to this workflow run.
+    required: false
+    default: ""
+  message:
+    description: A short note. Defaults to the head commit message when the event has one.
+    required: false
+    default: ""
+  environment:
+    description: Environment name. Defaults to inputs.environment of a manual run, or the GITHUB_ENVIRONMENT variable.
+    required: false
+    default: ""
+  external-id:
+    description: Makes a retried start safe. Defaults to run id and attempt.
+    required: false
+    default: ""
+  extra:
+    description: "Extra facts, one key=value per line (at most 20 keys)."
+    required: false
+    default: ""
+
+outputs:
+  deployment-id:
+    description: Foxana's id of the deployment (start).
+  finish-url:
+    description: Address that reports the result; pass it to the finish step (start).
+  view-url:
+    description: Link to the deployments of the service in Foxana (start).
+
+runs:
+  using: node24
+  main: main.js
